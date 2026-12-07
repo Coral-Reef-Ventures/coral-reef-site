@@ -56,7 +56,7 @@ export const ARTICLES: readonly Article[] = [
     slug: "intentset-before-scale",
     title: "Intentset before scale",
     summary:
-      "A school assessment app wrote down what it promises before agents took on most of its work. In the twelve days after, it merged 186 pull requests, and writing it down found security gaps code review had not.",
+      "A school assessment app wrote down what it promises as agents took on most of its work, alongside the conversion of a legacy feature. Writing it down found security gaps code review had not.",
     published: "2026-11-11",
     series: "Adoption stories",
   },
