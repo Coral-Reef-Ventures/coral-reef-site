@@ -12,7 +12,7 @@ A learning platform for schools is part way through writing down what it promise
 
 ## The largest of the three
 
-This is the second of three adoption stories from one education company. The [first](/articles/intentset-before-scale/) adopted [Intentset](https://intentset.org) before a rebuild. This one is the company's largest repository, and the adoption is still under way.
+This is the second of three adoption stories from one education company. The [first](/articles/intentset-before-scale/) adopted [Intentset](https://intentset.org) during a rebuild. This one is the company's largest repository, and the adoption is still under way.
 
 The platform is an adaptive learning product for school districts. Students practice and build mastery of standards. Teachers see what each student should work on next. Curators review AI-generated questions into an item bank. Administrators run district reports, exports and scheduled deliveries. It has five product areas, each with its own backend, about 560,000 lines of code and another 450,000 of tests, some 26,000 of them. It is eight months old, and agents wrote most of the adoption's changes, each one read cold by separate reviewer and verifier agents before a person decided.
 
