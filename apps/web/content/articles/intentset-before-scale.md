@@ -5,7 +5,7 @@ markset: 0
 {.eyebrow}
 {{dateline}}
 
-# Intentset before scale
+# Intentset during a rebuild
 
 {.lead}
 A school assessment app wrote down what it promises as agents took on most of its work, alongside the conversion of a legacy feature. Writing it down found security gaps that code review had not.
@@ -21,11 +21,11 @@ In October it was about to grow. Assessment screens were moving in from the olde
 {.pull}
 At the volume that was coming, the diff could not be where the product was decided.
 
-So the record came first.
+So the record went in alongside the work, not after it.
 
-## Two days of adoption
+## How it was adopted
 
-The team adopted Intentset in a deliberate order, over two days:
+The team adopted Intentset in a deliberate order, while the conversion was under way:
 
 1. A pilot on one capability, written as 125 records.
 2. Boundaries for the agents: they never merge or deploy.
@@ -58,7 +58,7 @@ Others were plain behavior bugs, the kind that survive because nobody had writte
 
 And some were about the tests. Several functions were never called. One test passed only because it mocked the wrong route, and two asserted nothing. Thirteen of the pilot's rules were checked only by the older server's tests, which its CI never ran. It runs them now.
 
-## Then the scale
+## The volume of change
 
 The adoption ran alongside the conversion of a legacy feature, with agents doing most of the writing, and merged pull requests went from about four a week to 186 in twelve days, 122 of them in the busiest week. Many of those pull requests were the adoption itself: records written down, gates switched on and gaps fixed. So the numbers show how much change the record had to keep up with, not a speed-up Intentset caused.
 

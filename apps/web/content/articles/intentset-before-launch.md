@@ -12,7 +12,7 @@ A new product for teachers, a month old and not yet released, wrote down its 41 
 
 ## The cheapest moment
 
-This is the third of three adoption stories from one education company. The [first](/articles/intentset-before-scale/) adopted [Intentset](https://intentset.org) before a rebuild, and the [second](/articles/intentset-in-a-million-lines/) is adopting it across a million lines. This one is small and new, and that is the point.
+This is the third of three adoption stories from one education company. The [first](/articles/intentset-before-scale/) adopted [Intentset](https://intentset.org) during a rebuild, and the [second](/articles/intentset-in-a-million-lines/) is adopting it across a million lines. This one is small and new, and that is the point.
 
 The product lets teachers search a curated set of printable classroom resources, such as worksheets and graphic organizers, by keyword, grade, subject and curriculum standard. They can preview a resource in the page, print or download it, and save it to a list of their own. A second screen lets staff curators approve, reject or park resources, edit their details and preview what a teacher will see. It runs inside the company's existing apps.
 
