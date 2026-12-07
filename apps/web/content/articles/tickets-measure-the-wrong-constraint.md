@@ -29,7 +29,7 @@ A school assessment app we wrote about in November was merging about four pull r
 | The busiest week after | 122 |
 :::
 
-On a velocity chart that is about thirty times the output. The team didn't get thirty times bigger, and the people on it didn't get thirty times more hours to read, decide and check.
+On a velocity chart that is about thirty times the output, much of it the work of writing down what the app promises. The team didn't get thirty times bigger, and the people on it didn't get thirty times more hours to read, decide and check.
 
 The same team said so in its own record. The written account of what the app promises came faster than a person could review it, so it was approved in bulk and marked for a proper review later. A larger platform at the same company hit the same limit: its records came faster than its product owners could read them. Twelve days in, 29 of its findings were waiting on a product decision.
 
