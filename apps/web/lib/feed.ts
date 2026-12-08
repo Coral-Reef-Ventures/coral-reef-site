@@ -1,4 +1,4 @@
-import { ARTICLES, type Article, articlePath, feedPath } from "./articles.ts";
+import { type Article, PUBLISHED, articlePath, feedPath } from "./articles.ts";
 import { siteUrl } from "./site.tsx";
 
 const xml = (text: string): string =>
@@ -8,7 +8,7 @@ const xml = (text: string): string =>
 export const rfc822 = (iso: string): string => new Date(`${iso}T12:00:00Z`).toUTCString();
 
 /** The articles as an RSS 2.0 document, newest first, each item its title, link, summary and day. */
-export function articlesFeed(articles: readonly Article[] = ARTICLES): string {
+export function articlesFeed(articles: readonly Article[] = PUBLISHED): string {
   const items = articles.map((a) => {
     const link = `${siteUrl}${articlePath(a)}`;
     return [

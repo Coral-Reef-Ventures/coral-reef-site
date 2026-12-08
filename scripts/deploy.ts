@@ -18,6 +18,7 @@ import {
   siteHosts,
   withSignInDomain,
 } from "../apps/web/hosting/environments.ts";
+import { centralDay } from "../apps/web/lib/articles.ts";
 
 const name = process.argv[2] ?? "";
 if (!isEnvironmentName(name)) throw new Error(`Usage: node scripts/deploy.ts <dev|staging|prod>, not "${name}"`);
@@ -46,7 +47,9 @@ writeFileSync(
   outputsFile,
   `${JSON.stringify(withSignInDomain(JSON.parse(readFileSync(outputsFile, "utf8")), env), null, 2)}\n`,
 );
-run("pnpm", ["--filter", "@crv/web", "build"], { CRV_DOOR_SITE_HOSTS: siteHosts(env) });
+// Production publishes an article on its date, not when it merges: it leaves out any dated after today (lib/articles.ts).
+const articlesUntil: Record<string, string> = name === "prod" ? { CRV_ARTICLES_UNTIL: centralDay(new Date()) } : {};
+run("pnpm", ["--filter", "@crv/web", "build"], { CRV_DOOR_SITE_HOSTS: siteHosts(env), ...articlesUntil });
 
 // The door's public key, for the locked product sites' builds (apps/web/hosting/README.md, "What the build does").
 const outputs = JSON.parse(readFileSync(outputsFile, "utf8"));

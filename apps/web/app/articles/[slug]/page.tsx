@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import {
-  ARTICLES,
   type Article,
   articleCard,
   articleEnd,
   articleFile,
   articlePath,
   feedPath,
+  PUBLISHED,
 } from "../../../lib/articles.ts";
 import { CARD } from "../../../lib/social-card.ts";
 import { DoorDocument } from "../../../lib/page.tsx";
@@ -17,7 +17,7 @@ type Params = { params: Promise<{ slug: string }> };
 
 const find = async ({ params }: Params): Promise<Article> => {
   const { slug } = await params;
-  const article = ARTICLES.find((a) => a.slug === slug);
+  const article = PUBLISHED.find((a) => a.slug === slug);
   if (!article) notFound();
   return article;
 };
@@ -25,7 +25,7 @@ const find = async ({ params }: Params): Promise<Article> => {
 export const dynamicParams = false;
 
 export function generateStaticParams(): { slug: string }[] {
-  return ARTICLES.map((a) => ({ slug: a.slug }));
+  return PUBLISHED.map((a) => ({ slug: a.slug }));
 }
 
 /** Each article names its own card, so a link to it previews as its headline rather than the site's. */

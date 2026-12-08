@@ -11,9 +11,13 @@ import {
   articleList,
   articleOf,
   articlePath,
+  centralDay,
   dateline,
   feedPath,
   longDate,
+  PUBLISHED,
+  publishedBy,
+  publishedUntil,
   readingMinutes,
 } from "./articles.ts";
 import { articlesFeed, rfc822 } from "./feed.ts";
@@ -160,5 +164,42 @@ describe("the articles", () => {
     expect(urls).toContain("https://coralreefventures.com/articles/");
     for (const a of ARTICLES) expect(urls).toContain(`https://coralreefventures.com${articlePath(a)}`);
     expect(site.config.nav.map((n) => n.href)).toEqual(["/articles/", "/get-involved/"]);
+  });
+});
+
+/** Production publishes an article on its date, not when it merges; dev and staging show it early, for review. */
+describe("an article's date", () => {
+  it("keeps it out of a build made before that day, and shows it on the day", () => {
+    const [newest, previous] = ARTICLES;
+    if (newest === undefined || previous === undefined) throw new Error("needs two articles");
+    expect(publishedBy(undefined)).toBe(ARTICLES);
+    expect(publishedBy(newest.published)).toContain(newest);
+    expect(publishedBy("2026-12-15", [newest, previous]).map((a) => a.slug)).toEqual(
+      newest.published > "2026-12-15" ? [previous.slug] : [newest.slug, previous.slug],
+    );
+    expect(publishedBy("2000-01-01")).toEqual([]);
+  });
+
+  it("is read from CRV_ARTICLES_UNTIL, which only production sets; unset, every article is shown", () => {
+    expect(publishedUntil({})).toBeUndefined();
+    expect(publishedUntil({ CRV_ARTICLES_UNTIL: "" })).toBeUndefined();
+    expect(publishedUntil({ CRV_ARTICLES_UNTIL: "2026-12-16" })).toBe("2026-12-16");
+    expect(() => publishedUntil({ CRV_ARTICLES_UNTIL: "16 December" })).toThrow(/YYYY-MM-DD/);
+    expect(PUBLISHED).toEqual(publishedBy(publishedUntil()));
+  });
+
+  it("leaves a held article off the index, out of the feed and out of what the one before it reads next", () => {
+    const held = { slug: "held", title: "Held", summary: "Not yet.", published: "2026-12-16" };
+    const out = { slug: "out", title: "Out", summary: "Already.", published: "2026-12-02" };
+    const shown = publishedBy("2026-12-09", [held, out]);
+    expect(articleList(shown)).not.toContain("/articles/held/");
+    expect(articlesFeed(shown)).not.toContain("/articles/held/");
+    expect(articleEnd(out, shown)).not.toContain("/articles/held/");
+    expect(articleEnd(out, [held, out])).toContain("/articles/held/");
+  });
+
+  it("is due on the day in Central time, where the company is", () => {
+    expect(centralDay(new Date("2026-12-16T05:59:00Z"))).toBe("2026-12-15");
+    expect(centralDay(new Date("2026-12-16T06:00:00Z"))).toBe("2026-12-16");
   });
 });
