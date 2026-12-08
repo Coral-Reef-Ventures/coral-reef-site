@@ -4,6 +4,9 @@
  * in all of them or in none. Its body is `content/articles/<slug>.md`, in Markset; its link preview is
  * `public/cards/<slug>.png`, drawn by `scripts/social-card.ts` (`pnpm run social-card`).
  *
+ * An article dated after the build's day stays out of all of them in production, and waits for the first production
+ * deploy on or after its date (`PUBLISHED`); dev and staging show every article, so one can be read in place first.
+ *
  * Plain data, with no JSX and no React, so the drawing script can read it without loading the app.
  */
 
@@ -90,6 +93,33 @@ export const ARTICLES: readonly Article[] = [
   },
 ];
 
+/** A day as YYYY-MM-DD in Central time, where the company is: the day an article dated then is due. */
+export const centralDay = (at: Date): string =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Chicago",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(at);
+
+/**
+ * The last day a build shows articles for, from `CRV_ARTICLES_UNTIL`, which only production's deploy sets (to the day it
+ * builds, scripts/deploy.ts). Unset, every article is shown, as on dev, staging, a local build and the tests.
+ */
+export function publishedUntil(env: Record<string, string | undefined> = process.env): string | undefined {
+  const day = env.CRV_ARTICLES_UNTIL;
+  if (day === undefined || day === "") return undefined;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error(`CRV_ARTICLES_UNTIL must be YYYY-MM-DD, not "${day}"`);
+  return day;
+}
+
+/** The articles dated on or before a day, newest first; all of them when there is no day. */
+export const publishedBy = (until: string | undefined, articles: readonly Article[] = ARTICLES): readonly Article[] =>
+  until === undefined ? articles : articles.filter((a) => a.published <= until);
+
+/** The articles this build publishes: what the index, the pages, the feed, the sitemap and each article's end read. */
+export const PUBLISHED: readonly Article[] = publishedBy(publishedUntil());
+
 export const articlePath = (a: Article): string => `/articles/${a.slug}/`;
 export const articleFile = (a: Article): string => `articles/${a.slug}.md`;
 export const articleCard = (a: Article): string => `/cards/${a.slug}.png`;
@@ -122,7 +152,7 @@ export const dateline = (a: Article, source: string): string =>
  * What follows an article, as Markset source: the other parts of its series, in order, with this one marked, or else
  * the article to read next (the one published after it, or before it for the newest); then the index and the feed.
  */
-export function articleEnd(a: Article, articles: readonly Article[] = ARTICLES): string {
+export function articleEnd(a: Article, articles: readonly Article[] = PUBLISHED): string {
   const oldestFirst = [...articles].reverse();
   const parts = a.series === undefined ? [] : oldestFirst.filter((p) => p.series === a.series);
   const blocks: string[] = [];
@@ -174,7 +204,7 @@ export function longDate(iso: string): string {
  * The index's list as Markset source, one entry per article, so the index stays one Markset document and the renderer
  * is the only thing writing its markup (as the product cards are, product-facts.ts).
  */
-export function articleList(articles: readonly Article[] = ARTICLES): string {
+export function articleList(articles: readonly Article[] = PUBLISHED): string {
   return articles
     .map((a) =>
       ["{.eyebrow}", longDate(a.published), "", `### [${a.title}](${articlePath(a)})`, "", a.summary].join("\n"),

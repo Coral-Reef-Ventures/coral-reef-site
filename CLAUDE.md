@@ -50,7 +50,7 @@ the facts the copy must keep.
   at intent came off the same day, at Gary's request), and Eddy has no card, mark,
   accent or domain until each is approved. `/articles/` (CRV-016, accepted 2026-10-24) lists the company's articles, each a Markset file in
   `apps/web/content/articles/` named in the one table `apps/web/lib/articles.ts`, which the index, each article's page, the
-  RSS feed at `/articles/feed.xml`, the sitemap and the cards read; it is first in the header's nav. Articles are
+  RSS feed at `/articles/feed.xml`, the sitemap and the cards read; it is first in the header's nav. An article waits for its date in production only (2026-12-07, Gary's request): prod's deploy sets `CRV_ARTICLES_UNTIL` to the day it builds, in Central time, and the build leaves out any article dated after it (`PUBLISHED`), so an article merged early goes public with the first prod deploy on or after its date, which Gary starts. Dev and staging show every article, so one can be read in place before then. Articles are
   in the company's voice, unsigned, and link no locked site. An article looks like one, not like a page of the door
   (2026-11-03, Gary's request; `door.css`, "articles"): a serif reading column of 48rem (40rem was too narrow, Gary, 2026-11-03), a header without the hero's network
   figure and dots, its `{{dateline}}` (date and reading time) written from the table, and an end the page builds
