@@ -6,7 +6,9 @@ import type { CheckedHost } from "./sites.ts";
 /**
  * The leak check's rules (plan Phase 3, "CRV side", with the coming-soon page of go-ahead §17). Without a session a
  * locked site gives nothing of itself: a page load gets the gate's coming-soon page, the same bytes for every path but
- * the canonical next in its sign-in link, and anything else an empty 401. With a session minted for a temporary
+ * the canonical next in its sign-in link, and anything else an empty 401. The one exception is the coming-soon page's
+ * own video, poster and captions at their `/_door/` routes (site-tools 0.10.0), public on a site `sites.ts` allows a
+ * video, and only those the page references; any other `/_door/` path answers empty. With a session minted for a temporary
  * invitee the site answers 200. A host the gate does not allow gets 403, and `www` is sent to the apex before the gate
  * runs. Every gated answer says a shared cache must not keep it (RULE-GATED-NO-STORE) and asks not to be indexed.
  */
@@ -81,6 +83,83 @@ export const comingSoonParts = (body: string): { template: string; next: string 
   if (next === null) return { problem: "has a sign-in link with no next" };
   return { template: body.replace(whole, 'href=""'), next };
 };
+
+/**
+ * The gate's coming-soon media (site-tools 0.10.0): the video, its poster and its captions, which the gate serves to
+ * anyone on an allowed host at these fixed addresses and nowhere else. A site's own copy at its export path stays gated.
+ */
+export const mediaRoutes: readonly { pattern: RegExp; type: RegExp }[] = [
+  { pattern: /^\/_door\/video\.mp4$/, type: /^video\/mp4\b/i },
+  { pattern: /^\/_door\/poster\.(?:png|jpg|webp)$/, type: /^image\/(?:png|jpeg|webp)\b/i },
+  { pattern: /^\/_door\/captions\.vtt$/, type: /^text\/vtt\b/i },
+];
+
+const mediaRoute = (target: string) => mediaRoutes.find((route) => route.pattern.test(target));
+
+/**
+ * What the coming-soon page asks the browser to load from its own origin: its `<video>`'s `poster`, `<source src>` and
+ * `<track src>`, and any other `src` or `poster`. The mark is a data URI, so a page without a video references nothing.
+ */
+export const comingSoonMedia = (body: string): string[] => {
+  const found = new Set<string>();
+  for (const match of body.matchAll(/\b(?:src|poster)\s*=\s*"([^"]*)"/gi)) {
+    const value = unescapeHtml(match[1] ?? "");
+    if (value.startsWith("/") && !value.startsWith("//")) found.add(value);
+  }
+  return [...found];
+};
+
+/**
+ * A path the coming-soon page references, asked for without a session. It must be one of the gate's media routes, on a
+ * site `sites.ts` lets show a video, answering 200 or 206 with its own type, `noindex`, and nothing of the site's pages.
+ * Public caching is the gate's choice for these and is not a finding.
+ */
+export const mediaProblems = (
+  exchange: Exchange,
+  context: { target: string; allowed: boolean; marks: SiteMarks },
+): string[] => {
+  const route = mediaRoute(context.target);
+  if (!route) return ["is referenced by the coming-soon page but is not one of the gate's media routes"];
+  if (!context.allowed) {
+    return ["is a video on the coming-soon page, which scripts/leak-check/sites.ts does not allow for this site"];
+  }
+  const problems: string[] = [];
+  if (carriesSite(exchange.body, context.marks)) problems.push("carries one of the site's own pages");
+  if (![200, 206].includes(exchange.status) || exchange.body.length === 0) {
+    problems.push(`answered ${describe(exchange)} where the coming-soon page's media answers 200 or 206`);
+  }
+  if (!route.type.test(header(exchange, "content-type"))) {
+    problems.push(`answered with ${header(exchange, "content-type") || "no Content-Type"}, not its media type`);
+  }
+  const index = noindexProblem(exchange);
+  if (index) problems.push(index);
+  return problems;
+};
+
+/**
+ * `/_door/` paths a run asks for without a session to prove the gate serves nothing else there: every media route the
+ * coming-soon page does not reference, the variants a route must not answer to, and a path that cannot exist.
+ */
+export const doorProbes = (referenced: readonly string[]): string[] =>
+  [
+    "/_door/video.mp4",
+    "/_door/poster.png",
+    "/_door/poster.jpg",
+    "/_door/poster.jpeg",
+    "/_door/poster.webp",
+    "/_door/captions.vtt",
+    "/_door/video.mp4/",
+    "/_door/video.webm",
+    `/_door/leak-check-${randomBytes(6).toString("hex")}`,
+  ].filter((target) => !referenced.includes(target));
+
+/** A `/_door/` path the page does not reference: nothing at all, whatever the status. */
+export const doorProbeProblems = (exchange: Exchange): string[] =>
+  exchange.status >= 200 && exchange.status < 300
+    ? [`answered ${describe(exchange)} where nothing the coming-soon page does not reference is served`]
+    : exchange.body.length > 0
+      ? [`answered ${exchange.status} with ${exchange.body.length} bytes where it is empty`]
+      : [];
 
 /** Cache-Control that no shared cache may keep: `no-store` or `private`, and never `public` or `s-maxage`. */
 export const sharedCacheProblem = (exchange: Exchange): string | undefined => {
@@ -338,7 +417,9 @@ export const checkGatedHost = async (input: {
   paths: readonly CheckPath[];
   cookie: string | undefined;
   marks: SiteMarks;
-  reference: { template?: string };
+  reference: { template?: string; media?: string[] };
+  /** The site's `comingSoonVideo` in `sites.ts`. */
+  video?: boolean;
   concurrency?: number;
 }): Promise<{ findings: Finding[]; requests: number }> => {
   const { send, host, cookie, marks, reference } = input;
@@ -356,7 +437,10 @@ export const checkGatedHost = async (input: {
       const exchange = await ask(target, mode);
       if (mode === "page" && reference.template === undefined && exchange.status === 401) {
         const parts = comingSoonParts(exchange.body.toString("utf8"));
-        if (!("problem" in parts)) reference.template = parts.template;
+        if (!("problem" in parts)) {
+          reference.template = parts.template;
+          reference.media = comingSoonMedia(exchange.body.toString("utf8"));
+        }
       }
       report(
         target,
@@ -384,6 +468,28 @@ export const checkGatedHost = async (input: {
   };
   if (first) await one(first);
   await pool(rest, input.concurrency ?? 6, one);
+
+  // The coming-soon page's own media, the one thing a gated host gives without a session, and nothing else under /_door/.
+  const media = reference.media ?? [];
+  for (const target of media) {
+    const exchange = await send({ host, target, headers: { ...modeHeaders.fetch, Range: "bytes=0-1023" } });
+    requests++;
+    report(
+      target,
+      "without a session, the coming-soon page's media",
+      mediaProblems(exchange, {
+        target,
+        allowed: input.video === true,
+        marks,
+      }),
+    );
+  }
+  for (const target of doorProbes(media)) {
+    for (const mode of ["page", "fetch"] as const) {
+      const exchange = await ask(target, mode);
+      report(target, `without a session, ${mode === "page" ? "page load" : "fetch"}`, doorProbeProblems(exchange));
+    }
+  }
 
   const forged = await send({
     host,

@@ -12,6 +12,12 @@ export type LockedSite = {
   /** The product's Amplify app, whose default domain must be refused. */
   appId: string;
   locked: boolean;
+  /**
+   * Whether the gate may show a video on this site's coming-soon page (site-tools 0.10.0's `--video`, `--poster` and
+   * `--captions`). Then, and only for the `/_door/` media routes that page itself references, a request without a
+   * session may answer with content; with it false any video on the page is a finding.
+   */
+  comingSoonVideo: boolean;
   pages: readonly string[];
 };
 
@@ -21,6 +27,7 @@ export const sites: readonly LockedSite[] = [
     apex: "driftline.app",
     appId: "d20enpqzgrjckq",
     locked: true,
+    comingSoonVideo: false,
     pages: ["/", "/product/", "/pricing/", "/compare/", "/continuity/", "/roadmap/", "/early-access/"],
   },
   {
@@ -28,6 +35,8 @@ export const sites: readonly LockedSite[] = [
     apex: "streamlane.app",
     appId: "d1zyi0ovnubxlq",
     locked: true,
+    // The 71-second demo on the coming-soon page (Coral-Reef-Ventures/streamlane#2120, 2026-12-20).
+    comingSoonVideo: true,
     pages: [
       "/",
       "/pricing/",
