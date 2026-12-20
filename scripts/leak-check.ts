@@ -110,7 +110,7 @@ try {
       findings.push(...found.findings);
       notes.push(...found.notes);
     }
-    const reference: { template?: string } = {};
+    const reference: { template?: string; media?: string[] } = {};
     for (const checked of hosts) {
       const result =
         checked.role === "gated"
@@ -121,6 +121,7 @@ try {
               cookie: cookies.get(checked.host),
               marks,
               reference,
+              video: site.comingSoonVideo,
             })
           : await checkOtherHost({
               send,

@@ -73,6 +73,14 @@ host gets 403. Every gated answer must be `no-store` or `private` (RULE-GATED-NO
 noindex`. The paths are the live sitemap's pages, everything those pages reference (`/_next/static/**`, `/og/*.png`,
 icons), and probes (`/404.html`, `/sitemap.xml`, `/index.txt`, a page that does not exist).
 
+**The coming-soon video.** Since site-tools 0.10.0 a gate built with `--video`, `--poster` and `--captions` serves three
+files to anyone on an allowed host: `/_door/video.mp4`, `/_door/poster.<png|jpg|webp>` and `/_door/captions.vtt`. The
+check accepts a 200 or 206 from exactly the ones the coming-soon page itself references (`<source src>`, `poster=`,
+`<track src>`), with their own media type and `noindex`, and only on a site marked `comingSoonVideo: true` in
+`scripts/leak-check/sites.ts` (Streamlane, since 2026-12-20); a video on any other site's page is a finding. Every
+other `/_door/` path, the media routes the page does not reference among them, must answer empty and not 2xx, and the
+same files at their own paths in the export are checked like any asset: a 401 without a session.
+
 **Which sites.** The ones `locked: true` in `scripts/leak-check/sites.ts`, set in the change that records a flip;
 `--site <id>` checks one before that. `--test-host <site>:<host> --only-test-hosts` checks a temporary app alone
 (Phase 3, step 2), and the CRV app's `CRV_DOOR_TEST_HOSTS` must list the same host, or no ticket is issued for it.
