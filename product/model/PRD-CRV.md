@@ -1,8 +1,8 @@
 ---
 markset: 0
 intentset:
-  spec: '0.2'
-  profile: intentset/product/0.2
+  spec: '0.4'
+  profile: intentset/product/0.4
   id: PRD-CRV
   type: product
   title: The Coral Reef Ventures app

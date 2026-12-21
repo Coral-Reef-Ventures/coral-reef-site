@@ -1,8 +1,8 @@
 ---
 markset: 0
 intentset:
-  spec: '0.2'
-  profile: intentset/slice/0.2
+  spec: '0.4'
+  profile: intentset/slice/0.4
   id: SLICE-VISITS-PAGE-COUNTS
   type: slice
   title: Page counts slice

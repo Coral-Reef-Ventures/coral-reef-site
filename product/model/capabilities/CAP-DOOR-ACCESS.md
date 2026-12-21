@@ -1,8 +1,8 @@
 ---
 markset: 0
 intentset:
-  spec: '0.2'
-  profile: intentset/capability/0.2
+  spec: '0.4'
+  profile: intentset/capability/0.4
   id: CAP-DOOR-ACCESS
   type: capability
   title: Sign in once and be let into each granted site

@@ -1,8 +1,8 @@
 ---
 markset: 0
 intentset:
-  spec: '0.2'
-  profile: intentset/rule/0.2
+  spec: '0.4'
+  profile: intentset/rule/0.4
   id: RULE-TOKEN-NOT-IN-URL
   type: rule
   title: A ticket or token is never in a URL

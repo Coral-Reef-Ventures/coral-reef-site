@@ -1,8 +1,8 @@
 ---
 markset: 0
 intentset:
-  spec: '0.2'
-  profile: intentset/behavior/0.2
+  spec: '0.4'
+  profile: intentset/behavior/0.4
   id: BEH-REVOKED-REFUSED
   type: behavior
   title: A revoked invitee is refused a new ticket at once and loses access within an hour

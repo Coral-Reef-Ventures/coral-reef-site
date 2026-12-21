@@ -1,8 +1,8 @@
 ---
 markset: 0
 intentset:
-  spec: '0.2'
-  profile: intentset/behavior/0.2
+  spec: '0.4'
+  profile: intentset/behavior/0.4
   id: BEH-SECOND-IDENTITY-REFUSED
   type: behavior
   title: 'A second Google identity cannot take an invitee''s address'
