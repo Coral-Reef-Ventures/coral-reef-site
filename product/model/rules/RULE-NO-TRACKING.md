@@ -1,8 +1,8 @@
 ---
 markset: 0
 intentset:
-  spec: '0.2'
-  profile: intentset/rule/0.2
+  spec: '0.4'
+  profile: intentset/rule/0.4
   id: RULE-NO-TRACKING
   type: rule
   title: No tracking on the door

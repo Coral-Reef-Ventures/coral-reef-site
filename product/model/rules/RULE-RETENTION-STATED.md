@@ -1,8 +1,8 @@
 ---
 markset: 0
 intentset:
-  spec: '0.2'
-  profile: intentset/rule/0.2
+  spec: '0.4'
+  profile: intentset/rule/0.4
   id: RULE-RETENTION-STATED
   type: rule
   title: Every stored field has a stated period, and the privacy page quotes it
