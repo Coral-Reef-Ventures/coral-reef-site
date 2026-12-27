@@ -23,7 +23,7 @@ const noticeFor = (search: string): string | null => {
   const params = new URLSearchParams(search);
   const error = params.get("error") ?? "";
   if (error === "NOT_INVITED" || params.get("error_description")?.includes("NOT_INVITED")) {
-    return "There is no invitation for that Google account yet. You can tell us about yourself in the form above.";
+    return "There is no invitation for that Google account yet. You can tell us about yourself in the form below.";
   }
   if (error === "ticket") return "That sign-in did not work. Please sign in again.";
   return null;

@@ -41,7 +41,7 @@ the facts the copy must keep.
   log; `/get-involved/` is reached from the header's nav and the one button in "Talk to us". The whitepaper is Gary's, in Markset, ungated, and kept
   only at `/articles/intent-is-the-work/`, an article like any other since 2026-10-26 (`/whitepaper/` redirects there): no PDF beside it. Rewritten 2026-10-15 at his request around the same thesis, for design partners first and
   investors second; its status table and adoption figures are dated, so refresh them when a version or the log moves. `/get-involved/`
-  holds the interest form (`#involved`) and the invitation sign-in (`#invited`), moved off the home page 2026-10-05 at
+  holds the invitation sign-in (`#invited`), first so it shows without scrolling (2026-12-27), and the interest form (`#involved`), moved off the home page 2026-10-05 at
   Gary's request; the header's nav is Articles (since 2026-10-26, when the whitepaper, in the nav since 2026-10-09, became
   one of them) and then Get involved. A locked site's gate redirects to the door's origin, `/`, with
   its request in the query, so the home page forwards any visit carrying a sign-in request, a refused sign-in or one of
