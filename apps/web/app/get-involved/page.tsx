@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * The form for anyone, and the sign-in for an invitee. A locked site's gate still sends a visitor to `/` with its
+ * The sign-in for an invitee first, where it shows without scrolling, then the form for anyone. A locked site's gate still sends a visitor to `/` with its
  * request in the query, and the home page forwards that here (DoorForward), so the sign-in reads it as before.
  */
 export default function Page() {

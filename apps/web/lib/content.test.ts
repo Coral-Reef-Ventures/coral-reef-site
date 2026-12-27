@@ -123,13 +123,15 @@ describe("the door's content", () => {
 describe("the Get involved page", () => {
   const page = text("get-involved.md", ["interest-form", "sign-in"]);
 
-  it("has one h1, Get involved, and puts the form and then the sign-in where the copy says", () => {
+  it("has one h1, Get involved, and puts the sign-in and then the form where the copy says", () => {
     expect(h1s(page)).toBe(1);
-    expect(page).toMatch(/<h1 id="involved">Get involved<\/h1>/);
+    expect(page).toMatch(/<h1[^>]*>Get involved<\/h1>/);
     expect(page).toMatch(/<h2 id="invited">Have an invitation\?<\/h2>/);
-    expect(page.indexOf("Get involved")).toBeLessThan(page.indexOf("[[interest-form]]"));
-    expect(page.indexOf("[[interest-form]]")).toBeLessThan(page.indexOf("Have an invitation?"));
+    expect(page).toMatch(/<h2 id="involved">Tell us about yourself<\/h2>/);
+    expect(page.indexOf("Get involved")).toBeLessThan(page.indexOf("Have an invitation?"));
     expect(page.indexOf("Have an invitation?")).toBeLessThan(page.indexOf("[[sign-in]]"));
+    expect(page.indexOf("[[sign-in]]")).toBeLessThan(page.indexOf("Tell us about yourself"));
+    expect(page.indexOf("Tell us about yourself")).toBeLessThan(page.indexOf("[[interest-form]]"));
   });
 });
 

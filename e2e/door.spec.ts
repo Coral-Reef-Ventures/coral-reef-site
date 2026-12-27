@@ -315,12 +315,28 @@ test("the home page has one h1 and neither the form nor the sign-in; the Get inv
 
   await page.goto(`${base()}/get-involved/`);
   await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.getByRole("heading", { level: 1, name: "Get involved" })).toHaveAttribute("id", "involved");
+  await expect(page.getByRole("heading", { level: 1, name: "Get involved" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Have an invitation?" })).toHaveAttribute("id", "invited");
+  await expect(page.getByRole("heading", { level: 2, name: "Tell us about yourself" })).toHaveAttribute(
+    "id",
+    "involved",
+  );
   await expect(page.getByRole("form", { name: "Get involved" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Sign in with Google" })).toBeVisible();
   await expect(page).toHaveTitle(/^Get involved/);
 });
+
+for (const viewport of [
+  { width: 375, height: 667 },
+  { width: 1280, height: 640 },
+]) {
+  test(`the invitation sign-in shows without scrolling at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto(`${base()}/get-involved/`);
+    await expect(page.getByRole("heading", { name: "Have an invitation?" })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("button", { name: "Sign in with Google" })).toBeInViewport({ ratio: 1 });
+  });
+}
 
 test("a locked site's request to the door's origin, and an old link to a moved section, reach the Get involved page", async ({
   page,
