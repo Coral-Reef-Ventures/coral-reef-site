@@ -70,7 +70,7 @@ export const PRODUCTS: Product[] = [
     tagline: "Know whether what you shipped is working.",
     description:
       "Knows what each release is meant to do, and watches real users meet it. It routes every failure to the team that owns it, gates rollouts on the behaviors they cover, and sends what it finds back as work.",
-    label: "Product · In planning",
+    label: "Product · In development",
     availability: "Early access by request.",
     cta: { text: "Visit Driftline", href: "https://driftline.app" },
   },
