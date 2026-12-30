@@ -24,7 +24,9 @@ The profiles share one Identity Center sign-in: `aws sso login --sso-session crv
   agent's sign-in has. Only streamlane's GitHub environment `sandbox-ci` may assume it. It names the account's OIDC
   provider by ARN: that provider was made by hand, outside this stack.
 - `github-data-streamlane`, for Streamlane's data scripts (the demo seed), which only streamlane's `dev` and `staging`
-  GitHub environments may assume: tables, the areas' functions, user lookups and the snapshot bucket.
+  GitHub environments may assume: tables, the areas' functions, user lookups and the snapshot bucket, and the family
+  organizations writer's name (`/family/organizations/*`), which the backfill and reconciliation after each deploy
+  invoke (Streamlane ADR 0167).
 - `amplify-backend-deploy`, the service role Amplify Hosting builds with, which a deploy may hand to an app.
 - `crv-build-artifacts-<account>`, where a deploy leaves what a build in the same account reads: Streamlane's backend
   outputs (`streamlane/current/amplify_outputs.json`, and a copy under each commit), kept 90 days. Deploys write it;
