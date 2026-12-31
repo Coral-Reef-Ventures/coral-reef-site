@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { segments } from "./markset.ts";
 import { doorProducts } from "./products.ts";
 import { site, socialAccounts } from "./site.tsx";
+import { CARD_HEADLINE } from "./social-card.ts";
 
 const text = (file: string, slots: string[] = []) =>
   segments(file, slots)
@@ -24,21 +25,26 @@ describe("the door's content", () => {
     }
   });
 
-  // The order of the 2026-10-15 rewrite: the outcome, the shift (writing code is no longer the hard part), the problem
-  // (the product drifts), the four introduced on their cards before anything shows how they fit, the direction, the
-  // whitepaper, the origin story and the contact.
+  // The order of the 2026-12-31 rewrite: what no tool a team has can say, the problem (each change makes a decision
+  // nobody sees), the four questions a team should be able to answer, the four introduced on their cards before
+  // anything shows how they fit, the loop, the whitepaper, the origin story and the contact.
   it("carries the copy in its order", () => {
     const order = [
-      "Keep control as agents build your software",
-      "Writing the code is no longer the hard part",
-      "Code outruns review, and the product drifts",
-      "Which product promises changed?",
+      "Your tools track the work. Nothing tracks the product",
+      "What your product is supposed to do today",
+      "Every change makes a decision. Most of them, nobody sees",
+      "Four questions, on any day",
+      "What is the product supposed to do?",
+      "Who decided that, and why?",
+      "Does it still do it?",
+      "Did it help anyone?",
       "Two open foundations. Two products",
       "Markset",
       "Intentset",
       "Streamlane",
       "Driftline",
-      "Where each one fits, from intent to outcomes",
+      "From a promise to proof that it helped",
+      "What you learn from use becomes the next thing you promise.",
       "None of the four requires another",
       "Intent is the work: building software when agents write the code",
       "Why we started Coral Reef Ventures",
@@ -51,6 +57,22 @@ describe("the door's content", () => {
       expect(found, phrase).toBeGreaterThan(-1);
       at = found;
     }
+  });
+
+  // A question's tile and the step that answers it name the same product, by the class that gives both its accent.
+  it("gives each question the accent of the one that answers it", () => {
+    const asks = door.slice(door.indexOf('class="ms-grid asks"'), door.indexOf("Today the answers are spread"));
+    expect([...asks.matchAll(/class="ms-grid-item (\w+)"/g)].map((m) => m[1])).toEqual([
+      "intentset",
+      "streamlane",
+      "intentset",
+      "driftline",
+    ]);
+  });
+
+  // The card a link previews as carries the page's own headline (`pnpm run social-card` draws it).
+  it("has the social card's headline as its h1", () => {
+    expect(door).toMatch(new RegExp(`<h1[^>]*>${CARD_HEADLINE}</h1>`));
   });
 
   // Markset and Intentset are open foundations, not products (Gary, 2026-10-06): only Streamlane and Driftline are.
