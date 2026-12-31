@@ -5,48 +5,84 @@ markset: 0
 {.eyebrow}
 Coral Reef Ventures
 
-# Keep control as agents build your software
+# Your tools track the work. Nothing tracks the product
+
+:::grid{cols=4 .knows}
+- Your tracker
+
+  **What was done**
+- Your wiki
+
+  **What someone once wrote**
+- Your repository
+
+  **The code**
+- {.missing}
+  Missing
+
+  **What your product is supposed to do today**
+:::
 
 {.lead}
-Agents can now write your code. Deciding what your product should do, and keeping every part of it true to those decisions, is still your team's job. We build open foundations and focused tools for that work.
-
-***
-
-{.eyebrow}
-The shift
-
-## Writing the code is no longer the hard part
-
-{.lead}
-If agents do not write all of your code yet, they soon will. Turning a clear requirement into a working change is now the easy step. The work that remains is the work around the code.
-
-{.questions}
-- **Before the build: decide.** Plan and prioritize, understand the problem, and settle the key decisions in words people can follow, before an agent starts.
-- **After the build: prove it.** Validate what came back, refine it, get it ready to launch, update the documentation and tell the people it affects.
-- **After the release: learn.** Hear from the people using it, and carry what you learn into the next decision.
-
-As agents take on the building, product and engineering meet in the middle: whoever starts a piece of work now decides it, specifies it and judges the result.
+We build open foundations and focused tools for the missing one.
 
 ***
 
 {.eyebrow}
 The problem
 
-## Code outruns review, and the product drifts
+## Every change makes a decision. Most of them, nobody sees
 
-{.lead}
-No one can read every line an agent writes. What slips through is rarely one broken change. It is hundreds of reasonable ones that disagree.
+::::columns{ratio="1:1" .unseen}
+When people wrote the code, someone usually remembered why. Now agents write it, and each change settles small questions about what the product does.
 
-One area of the app handles a case one way and the next area another. The interface grows inconsistent, and customers get confused. In time no one can say what the product is meant to do, because different people and agents made different decisions at different times, and nobody holds them all.
+Each answer looks reasonable. Hundreds of reasonable answers do not add up to one product.
 
-After every change, someone still has to answer three questions.
+**This is a debt, and it does not show up in the code.** It shows up when someone asks a simple question and nobody can answer it.
 
-{.questions}
-1. **Which product promises changed?** A diff shows lines, not behaviors.
-2. **What evidence supports each one?** A test that exists is not a test that passed on this commit.
-3. **Are users better off?** That shows up after the release, far from the code that caused it.
+::col
 
-The answers sit in the code, the tracker, the test runs and what users report. Today, putting them together takes an investigation.
+{.small .muted}
+Decisions like these, each made inside some other change:
+
+{.decisions}
+- Trial: 14 days → 30
+- Retries: 3 → none
+- Export limit: 1,000 rows
+- Invite expires: 7 days → never
+- “At least” → “above”
+- Weekend reports: on
+- Late fee: on by default
+- Refund window: 30 → 14 days
+::::
+
+***
+
+{.eyebrow}
+What a team should be able to answer
+
+## Four questions, on any day
+
+:::grid{cols=4 .asks}
+- {.intentset}
+  **What is the product supposed to do?**
+
+  In words anyone on the team can read, not only in code.
+- {.streamlane}
+  **Who decided that, and why?**
+
+  A person, by name, rather than a line in a diff.
+- {.intentset}
+  **Does it still do it?**
+
+  A test that exists is not a test that passed.
+- {.driftline}
+  **Did it help anyone?**
+
+  That shows up after the release, far from the code that caused it.
+:::
+
+Today the answers are spread across the code, the tracker, the test runs and what users report. Putting them together takes an investigation.
 
 ***
 
@@ -68,12 +104,12 @@ If your team wants to help shape Streamlane or Driftline, [ask about becoming a 
 {.eyebrow}
 How they fit
 
-## Where each one fits, from intent to outcomes
+## From a promise to proof that it helped
 
 {.lead}
-Those three questions are easier to answer when every change can be followed from the decision behind it to what users experience. Review then asks what a change kept, not only what it did.
+Each step answers one of the four questions.
 
-:::steps{.lifecycle}
+:::steps{.lifecycle .loop}
 1. **Intent.** Decide what the product promises, the rules it keeps and why, and who owns each promise, before an agent starts. [Intentset]{.kicker .intentset}
 2. **Execution.** Plan, prioritize and move each change forward, with people and agents on the same work. [Streamlane]{.kicker .streamlane}
 3. **Verification.** See which promises have a check passing on this commit, and which have no check at all. [Intentset]{.kicker .intentset}
@@ -81,11 +117,14 @@ Those three questions are easier to answer when every change can be followed fro
 5. **Feedback.** Watch real users meet it, see where adoption stalls and why, and take what you learn back to intent. [Driftline]{.kicker .driftline}
 :::
 
+{.return}
+What you learn from use becomes the next thing you promise.
+
 {.foundation}
 **Under every step, Markset.** The plans, records and reports agents write stay readable Markdown that people review. Intentset's records are already Markset documents.
 
 {.note}
-The five steps are a loop, not a line: what you learn from use becomes the next thing you promise. Every connection along it removes a handoff. None of the four requires another, so start where the pain is.
+The five steps are a loop. None of the four requires another, so start where the pain is.
 
 ***
 

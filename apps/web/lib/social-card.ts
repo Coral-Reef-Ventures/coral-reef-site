@@ -12,7 +12,7 @@
 export const CARD = { width: 1200, height: 630, file: "social-card.png" } as const;
 
 /** The home page's headline, which is what the company is for in one line. */
-export const CARD_HEADLINE = "Keep control as agents build your software";
+export const CARD_HEADLINE = "Your tools track the work. Nothing tracks the product";
 
 /** The line under the rule, beside the domain. */
 export const CARD_FOOT = "Open foundations and focused tools";

@@ -29,8 +29,9 @@ the facts the copy must keep.
   coral mark and cream text. Every family site's ground carries its own mark's color this way; `e2e/door.spec.ts`
   measures WCAG AA on every text element in both schemes, and a changed dark ground means redrawing the social card. It is the favicon, the header's image and the mark on the
   social card.
-- **The app's pages.** `/` is the door: the outcome, the shift (writing the code is no longer the hard part), the problem (code outruns
-  review and the product drifts; rewritten 2026-10-15 from Gary's thought-leadership notes), the four on their cards (Markset and Intentset are
+- **The app's pages.** `/` is the door: what a team's tools can and cannot tell it, the problem (every change makes a
+  decision, and most of them nobody sees), the four questions a team should be able to answer (rewritten 2026-12-31 around "Your tools track
+  the work. Nothing tracks the product", which Gary approved, and drawn in Markset: grids, columns and steps whose classes `door.css` styles), the four on their cards (Markset and Intentset are
   open foundations, never "products"; Streamlane and Driftline are products), how they fit, the whitepaper, the origin
   story ("Why we exist": the company's voice, unsigned since 2026-10-08, when Gary's signed founder note was rewritten
   at his request; rewritten again 2026-10-15 as a story ending on what the name means, a reef built by countless small
