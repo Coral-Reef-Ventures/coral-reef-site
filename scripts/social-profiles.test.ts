@@ -6,7 +6,16 @@ import { describe, expect, it } from "vitest";
 
 import { PRODUCTS } from "../apps/web/lib/product-facts.ts";
 import { CARD_HEADLINE } from "../apps/web/lib/social-card.ts";
-import { ACCENTS, PROFILE_IMAGES, profileHtml, SCALE, socialDir } from "./social-profiles.ts";
+import {
+  ACCENTS,
+  BANNER_CROP,
+  BANNER_PADDING,
+  HEADLINE_LINES,
+  PROFILE_IMAGES,
+  profileHtml,
+  SCALE,
+  socialDir,
+} from "./social-profiles.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -33,7 +42,14 @@ describe("the social profile images", () => {
 
   it("says what the home page says and names the four from the product table", () => {
     const banner = profileHtml("banner-3x1.png", "");
-    expect(banner).toContain(CARD_HEADLINE);
+    expect(HEADLINE_LINES.join(" ")).toBe(CARD_HEADLINE);
+    expect(banner).toContain(HEADLINE_LINES.join("<br>"));
     for (const product of PRODUCTS) expect(banner).toContain(product.name);
+  });
+
+  it("sets the banner's headline on two lines, inside what X shows of it", () => {
+    expect(HEADLINE_LINES).toHaveLength(2);
+    expect(BANNER_PADDING).toBeGreaterThan(BANNER_CROP);
+    expect(profileHtml("banner-3x1.png", "")).toContain(`padding: 0 ${BANNER_PADDING}px`);
   });
 });

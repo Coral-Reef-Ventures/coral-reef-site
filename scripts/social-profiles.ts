@@ -35,6 +35,18 @@ export const ACCENTS = {
   driftline: "#7ba5d6",
 } as const satisfies Record<(typeof PRODUCTS)[number]["slug"], string>;
 
+/**
+ * How much of each side of the 3:1 banner X may cut off. X shows a header about 2.5:1 on a desktop (598 by 239 on
+ * 2027-01-01), filling the height and cropping both sides, so 125 of the 1500 is lost on each.
+ */
+export const BANNER_CROP = 125;
+
+/** The banner's side padding: what X crops, then a margin inside what it shows. */
+export const BANNER_PADDING = BANNER_CROP + 75;
+
+/** The headline, one sentence to a line. */
+export const HEADLINE_LINES = CARD_HEADLINE.split(/(?<=\.) /);
+
 export type ProfileImage = { file: string; width: number; height: number; use: string };
 
 /** The images, at the size each network asks for (the file is `SCALE` times larger). */
@@ -90,11 +102,11 @@ export function profileHtml(file: ProfileImage["file"], glyph: string): string {
       return page(
         1500,
         500,
-        `body { display: flex; align-items: center; justify-content: flex-end; padding: 0 110px; }
+        `body { display: flex; align-items: center; justify-content: flex-end; padding: 0 ${BANNER_PADDING}px; }
   .wrap { display: flex; flex-direction: column; gap: 26px; align-items: flex-end; text-align: right; }
-  h1 { font-size: 60px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; max-width: 15ch; }
+  h1 { font-size: 70px; line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
   .products { font-size: 28px; } .host { font-size: 24px; }`,
-        `<div class="wrap"><h1>${CARD_HEADLINE}</h1><div class="products">${products}</div><div class="host">coralreefventures.com</div></div>`,
+        `<div class="wrap"><h1>${HEADLINE_LINES.join("<br>")}</h1><div class="products">${products}</div><div class="host">coralreefventures.com</div></div>`,
       );
     case "linkedin-cover.png":
       return page(
