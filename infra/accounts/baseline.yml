@@ -267,6 +267,12 @@ Resources:
                   - ssm:GetParameters
                   - ssm:GetParametersByPath
                 Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/streamlane/*
+              # The family's organizations (Streamlane ADR 0167, SL-1960 and SL-1961): the backfill after each deploy
+              # and the reconciliation of each organization's people find the family writer by the name its stack
+              # publishes, `/family/organizations/<environment>/writer-arn`. Invoking it is the function grant above.
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/family/organizations/*
               - Effect: Allow
                 Action:
                   - cloudformation:DescribeStacks
