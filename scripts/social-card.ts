@@ -31,6 +31,8 @@ const publicDir = join(root, "apps", "web", "public");
  */
 export function cardHtml(mark: string, headline: string = CARD_HEADLINE, foot: string = CARD_FOOT): string {
   const { background, text, muted, accent } = CARD_COLORS;
+  // A headline of two sentences, such as the home page's, is set as two lines, one to each.
+  const pair = headline.includes(". ");
   return `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -51,13 +53,14 @@ export function cardHtml(mark: string, headline: string = CARD_HEADLINE, foot: s
   .brand { display: flex; align-items: center; gap: 20px; font-size: 36px; font-weight: 700; letter-spacing: -0.02em; }
   .brand img { width: 64px; height: 64px; border-radius: 13px; }
   h1 { font-size: 72px; line-height: 1.08; font-weight: 700; letter-spacing: -0.035em; max-width: 16ch; }
+  h1.pair { max-width: none; }
   .foot { display: flex; align-items: baseline; gap: 18px; font-size: 26px; color: ${muted}; }
   .foot .host { color: ${accent}; font-weight: 600; }
   .rule { height: 1px; background: ${muted}; opacity: 0.3; margin-bottom: 30px; }
 </style>
 <body>
   <div class="brand"><img src="${mark}" alt="">Coral Reef Ventures</div>
-  <h1>${headline}</h1>
+  <h1${pair ? ' class="pair"' : ""}>${headline.replace(". ", ".<br>")}</h1>
   <div>
     <div class="rule"></div>
     <div class="foot"><span class="host">coralreefventures.com</span><span>${foot}</span></div>

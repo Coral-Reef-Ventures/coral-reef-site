@@ -4,9 +4,9 @@ import { DoorDocument } from "../lib/page.tsx";
 import { DoorForward } from "../src/features/access/door-session/index.ts";
 import { socialCardImages } from "../lib/social-card.ts";
 
-const title = "Coral Reef Ventures · Keep control as agents build your software";
+const title = "Coral Reef Ventures · Nothing tracks the product";
 const description =
-  "Agents can now write your code. Deciding what your product should do, and keeping every part of it true to those decisions, is still your team's job. Coral Reef Ventures builds open foundations and focused tools for that work.";
+  "Your tracker knows what was done and your repository knows the code. Neither can tell you what your product is supposed to do today, or whether it still does it. Coral Reef Ventures builds open foundations and focused tools that can.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

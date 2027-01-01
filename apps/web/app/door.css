@@ -194,10 +194,11 @@ header > div:has(.door-scheme-slot) > a:first-child { flex: 0 1 auto; min-width:
 
 .lead { font-size: 1.25rem; line-height: 1.5; max-width: 38rem; }
 .ms-document > h1 + .lead { margin-top: 1.5rem; }
+.ms-document > .knows + .lead { margin-top: 2rem; }
 
 /* The four dots under the hero, one per product accent. Drawn by CSS, so they
  * carry no text and nothing for a screen reader to announce. */
-.ms-document > h1 + .lead::after {
+.ms-document > :is(h1, .knows) + .lead::after {
   content: "";
   display: block;
   width: 4.7rem;
@@ -332,10 +333,11 @@ body[data-scheme="dark"] :is(.streamlane, .driftline) { --crv-mark: var(--crv-ma
  * alone, from their first rule. The whitepaper had a rule here too until it became an article like any other (2026-10-26). */
 .door[data-page="door"] .ms-document > hr ~ *,
 .door[data-page="eddy"] .ms-document > hr ~ * { max-width: none; }
-/* Neither hero has an actions row (a reader meets each action in its section), so the network figure beside the lead
- * hangs lower than the dots; what follows the hero keeps clear of it wherever the figure shows: the first rule. */
+/* Eddy's hero has no actions row, so the network figure beside its lead hangs lower than the dots; what follows the hero
+ * keeps clear of it wherever the figure shows: the first rule. The home page's hero has its four tiles in that place
+ * and no figure (2026-12-31). */
 @media (min-width: 68rem) {
-  .door:is([data-page="door"], [data-page="eddy"]) .ms-document > hr:first-of-type { margin-top: 6rem; }
+  .door[data-page="eddy"] .ms-document > hr:first-of-type { margin-top: 6rem; }
 }
 
 /* Markset numbers a step in white on --ms-accent; on the ink accent the number takes the page's ground instead, so it
@@ -350,10 +352,57 @@ body[data-scheme="dark"] :is(.streamlane, .driftline) { --crv-mark: var(--crv-ma
 .button.primary a { background: var(--ms-fg); color: var(--ms-bg); }
 .button.primary a:hover { background: transparent; color: var(--ms-fg); }
 
-/* ---- the problem --------------------------------------------------------------- */
-.questions { padding-left: 1.4rem; }
-.questions > li + li { margin-top: 0.85rem; }
-.questions + p { margin-top: 1.5rem; }
+/* ---- the home page's drawn sections --------------------------------------------- */
+/* What each tool a team has can tell it, and the one thing none can: the last tile is an outline where the others are
+ * cards, so the gap is seen before it is read. */
+.knows, .asks { --ms-gap: 1rem; }
+.ms-document > h1 + .knows { margin-top: 2.25rem; }
+.knows .ms-grid-item { padding: 1.1rem 1.25rem 1.25rem; }
+.knows .ms-grid-item > p:first-child { font-size: 0.9rem; color: var(--ms-fg-muted); }
+.knows .ms-grid-item > p + p { margin-top: 0.3rem; font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.01em; }
+.knows .missing { border: 2px dashed var(--crv-focus); background: none; }
+.knows .missing > p, .knows .missing > p:first-child { color: var(--crv-focus); }
+
+/* The small decisions nobody saw, each a slip of its own at a slightly different angle. */
+.ms-columns.unseen { --ms-gap: 3.5rem; margin-top: 2rem; align-items: center; }
+.decisions { display: flex; flex-wrap: wrap; gap: 0.9rem 0.8rem; padding: 0; list-style: none; }
+.ms-column > * + .decisions { margin-top: 1.4rem; }
+.decisions > li {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--ms-border);
+  border-radius: var(--ms-radius);
+  background: var(--ms-surface);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.decisions > li + li { margin-top: 0; }
+.decisions > li:nth-child(4n + 1) { transform: rotate(-2.2deg); }
+.decisions > li:nth-child(4n + 2) { transform: translateY(0.3rem) rotate(1.4deg); }
+.decisions > li:nth-child(4n + 3) { transform: rotate(1.8deg); }
+.decisions > li:nth-child(4n + 4) { transform: translateY(0.2rem) rotate(-1.2deg); }
+
+/* The four questions, numbered, each under the accent of the one that answers it: the same accent its card and its
+ * step carry further down. */
+.ms-document > h2 + .asks { margin-top: 2rem; }
+.asks { counter-reset: ask; }
+.asks .ms-grid-item { counter-increment: ask; border-top: 4px solid var(--crv-accent); }
+.asks .ms-grid-item > p:first-child { font-size: 1.15rem; line-height: 1.3; letter-spacing: -0.01em; }
+.asks .ms-grid-item > p:first-child::before { content: counter(ask) / ""; margin-bottom: 0.8rem; }
+.asks .ms-grid-item > p + p { color: var(--ms-fg-muted); }
+.asks .ms-grid-item > p:first-child::before, .loop > .ms-step::before {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--crv-accent);
+  border-radius: 50%;
+  background: var(--ms-bg);
+  color: var(--ms-fg);
+  font-family: var(--ms-font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
 
 /* ---- the lifecycle ------------------------------------------------------------- */
 /* Five steps, intent to feedback, as text: an ordered list, so it reads in order without CSS and needs no image.
@@ -388,6 +437,61 @@ body[data-scheme="dark"] :is(.streamlane, .driftline) { --crv-mark: var(--crv-ma
 @media (min-width: 62rem) {
   .door[data-page="eddy"] .lifecycle { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+/* On the home page the steps are drawn as the loop they are (`.loop`): each number in a circle of its product's accent on
+ * one line, and the last step's line returning to the first (`.return`). Narrow, the line runs down the side and the
+ * return is a sentence. The step's product is its last span, so the circle reads its accent from there. */
+.ms-document > .lead + .loop { margin-top: 2.25rem; }
+.lifecycle.loop > .ms-step { --crv-accent: var(--ms-border); padding: 0 0 0 3rem; border: 0; }
+.loop > .ms-step:has(> .intentset) { --crv-accent: var(--crv-intentset); }
+.loop > .ms-step:has(> .streamlane) { --crv-accent: var(--crv-streamlane); }
+.loop > .ms-step:has(> .driftline) { --crv-accent: var(--crv-driftline); }
+.lifecycle.loop > .ms-step::before { content: counter(list-item) / ""; position: absolute; left: 0; top: 0; margin: 0; }
+.lifecycle.loop > .ms-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1rem - 1px);
+  top: 2rem;
+  bottom: -1.5rem;
+  width: 2px;
+  height: auto;
+  background: var(--ms-border);
+}
+.loop > .ms-step > strong { display: block; font-size: 1.15rem; }
+.return { font-weight: 600; }
+.loop + .return { margin-top: 1.5rem; }
+.return::before { content: "↺\FE0E  " / ""; color: var(--crv-focus); }
+@media (min-width: 62rem) {
+  .lifecycle.loop > .ms-step { padding: 2.6rem 0 0; }
+  .lifecycle.loop > .ms-step:not(:last-child)::after { left: 2rem; right: -1.5rem; top: calc(1rem - 1px); bottom: auto; width: auto; height: 2px; }
+  /* From the last step's circle back to the first's: four of the five columns and their gaps. */
+  .loop + .return {
+    position: relative;
+    width: calc((100% - 6rem) / 5 * 4 + 6rem);
+    box-sizing: border-box;
+    margin-left: 1rem;
+    padding: 0.4rem 2rem 1rem;
+    text-align: center;
+  }
+  .return::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--ms-border);
+    border-top: 0;
+    border-radius: 0 0 1rem 1rem;
+  }
+  .return::after {
+    content: "";
+    position: absolute;
+    left: -0.3rem;
+    top: 0;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid var(--ms-border);
+    border-width: 2px 0 0 2px;
+    transform: rotate(45deg);
+  }
+}
 .foundation {
   margin-top: 1.5rem;
   padding: 1rem 1.25rem;
@@ -395,6 +499,7 @@ body[data-scheme="dark"] :is(.streamlane, .driftline) { --crv-mark: var(--crv-ma
   background: var(--ms-surface);
   border-radius: 0 var(--ms-radius) var(--ms-radius) 0;
 }
+.return + .foundation { margin-top: 2rem; }
 .foundation + .note { margin-top: 1.5rem; }
 
 /* ---- why we exist ------------------------------------------------------------------- */
@@ -411,6 +516,7 @@ body[data-scheme="dark"] :is(.streamlane, .driftline) { --crv-mark: var(--crv-ma
 
 /* ---- narrow screens -------------------------------------------------------------- */
 @media (max-width: 52rem) {
+  .ms-columns.unseen { --ms-gap: 2rem; grid-template-columns: 1fr; }
   .ms-grid.products[data-cols="2"] { --ms-cols: 1; }
   .ms-document > hr { margin-block: 3rem; }
   .ms-document h3 { font-size: 1.75rem; }
