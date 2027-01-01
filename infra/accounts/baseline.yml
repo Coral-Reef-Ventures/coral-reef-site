@@ -115,6 +115,8 @@ Resources:
     Condition: Deploys
     Properties:
       RoleName: github-deploy-streamlane
+      # A product deploy's backfills can run past the default hour (SL-2050); its workflow asks for three.
+      MaxSessionDuration: 10800
       ManagedPolicyArns: [!Ref DeployPolicy]
       AssumeRolePolicyDocument:
         Version: "2012-10-17"
